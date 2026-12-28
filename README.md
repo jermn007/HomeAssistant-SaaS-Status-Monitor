@@ -14,7 +14,15 @@ SaaS Status Monitor is a custom Home Assistant integration that polls SaaS statu
 
 Requires Home Assistant 2026.3 or later.
 
-### HACS
+### Marketplace (Home Assistant 2026.11 or later)
+
+The Marketplace is what HACS became in Home Assistant 2026.11. Adding a repository by link needs a connected GitHub account; the Marketplace asks for it if there is none.
+
+[![Open this repository in the Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=jermn007&repository=HomeAssistant-SaaS-Status-Monitor&category=integration)
+
+Or go to **Settings > Marketplace**, select **Add from link**, and enter `https://github.com/jermn007/HomeAssistant-SaaS-Status-Monitor`. Open the repository, install it, then restart Home Assistant.
+
+### HACS (Home Assistant 2026.3 to 2026.10)
 
 [![Open this repository in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jermn007&repository=HomeAssistant-SaaS-Status-Monitor&category=integration)
 
@@ -49,7 +57,7 @@ A failed poll (DNS, Wi-Fi, timeout) is not treated as an outage. Entities keep t
 Attributes include `last_refresh`, `last_update_success`, and `last_update_success_time`.
 
 ## Blueprint
-The repo includes `blueprint/notify_on_degrade.yaml` for light/voice alerts. HACS does not install it; import it separately:
+The repo includes `blueprint/notify_on_degrade.yaml` for light/voice alerts. The Marketplace and HACS do not install it; import it separately:
 
 [![Import the blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fjermn007%2FHomeAssistant-SaaS-Status-Monitor%2Fblob%2Fmaster%2Fblueprint%2Fnotify_on_degrade.yaml)
 
