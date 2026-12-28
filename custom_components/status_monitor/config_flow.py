@@ -89,6 +89,7 @@ def _candidates(url: URL) -> list[dict[str, str]]:
     """The API of each supported system, for any page of its site or its exact JSON address."""
     exact = url.path.endswith(".json")
     statuspage, betterstack = PROVIDERS["statuspage"], PROVIDERS["betterstack"]
+    instatus = PROVIDERS["instatus"]
     site = url.origin()
     return [
         {
@@ -103,6 +104,11 @@ def _candidates(url: URL) -> list[dict[str, str]]:
         {
             CONF_PROVIDER: "betterstack",
             CONF_ENDPOINT: str(url if exact else site.with_path(betterstack["status_endpoint"])),
+        },
+        {
+            CONF_PROVIDER: "instatus",
+            CONF_ENDPOINT: str(url if exact else site.with_path(instatus["status_endpoint"])),
+            CONF_COMPONENTS_ENDPOINT: str(site.with_path(instatus["components_endpoint"])),
         },
     ]
 

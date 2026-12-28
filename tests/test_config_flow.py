@@ -16,6 +16,7 @@ def page(aioclient_mock):
     aioclient_mock.get(f"{BASE}/components.json", json={"components": []})
     aioclient_mock.get("https://down.example.com/api/v2/status.json", exc=aiohttp.ClientError())
     aioclient_mock.get("https://down.example.com/index.json", exc=aiohttp.ClientError())
+    aioclient_mock.get("https://down.example.com/summary.json", exc=aiohttp.ClientError())
     aioclient_mock.get("https://api.example.com/health", json={"state": "none", "parts": []})
     aioclient_mock.get("https://api.example.com/noindicator.json", json={"nope": 1})
 

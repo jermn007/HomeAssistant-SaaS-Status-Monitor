@@ -52,6 +52,22 @@ PROVIDERS = {
             "downtime": "major_outage",
             "maintenance": "maintenance",
         }
+    },
+    "instatus": {
+        "name": "Instatus",
+        "status_endpoint": "/summary.json",
+        "components_endpoint": "/v2/components.json",
+        "status_map": {
+            # Page status values; the incidents tell how bad HASISSUES is
+            "UP": "operational",
+            "HASISSUES": "degraded",
+            # Component status and incident impact values
+            "OPERATIONAL": "operational",
+            "UNDERMAINTENANCE": "maintenance",
+            "DEGRADEDPERFORMANCE": "degraded",
+            "PARTIALOUTAGE": "partial_outage",
+            "MAJOROUTAGE": "major_outage",
+        }
     }
 }
 

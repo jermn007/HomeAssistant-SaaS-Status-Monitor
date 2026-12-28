@@ -131,6 +131,48 @@ class BetterStackProvider(BaseProvider):
             "raw": data,
         }
 
+class InstatusProvider(BaseProvider):
+    async def _get_json(self, url: str) -> Dict[str, Any]:
+        headers = self.config.get(CONF_HEADERS) or {}
+        verify_ssl = self.config.get(CONF_VERIFY_SSL, True)
+        async with self.session.get(url, headers=headers, ssl=verify_ssl) as resp:
+            resp.raise_for_status()
+            return await resp.json()
+
+    async def async_fetch(self) -> Dict[str, Any]:
+        summary = await self._get_json(self.config[CONF_ENDPOINT])
+        status_map = {**PROVIDERS["instatus"]["status_map"], **(self.config.get(CONF_STATUS_MAP) or {})}
+        overall_raw = jmespath.search("page.status", summary)
+        if overall_raw is None:
+            raise ValueError("Response has no page.status")
+        overall = self._normalize_status(overall_raw, status_map)
+        if overall_raw == "HASISSUES":
+            impacts = [
+                self._normalize_status(incident.get("impact"), status_map)
+                for incident in summary.get("activeIncidents") or []
+            ]
+            overall = max([overall, *(i for i in impacts if i != "unknown")], key=self._severity)
+
+        data = await self._get_json(self.config[CONF_COMPONENTS_ENDPOINT])
+        components = [
+            {
+                "id": c.get("id"),
+                "name": c.get("name"),
+                "group": (c.get("group") or {}).get("name"),
+                "raw_status": c.get("status"),
+                "status": self._normalize_status(c.get("status"), status_map),
+            }
+            for c in data.get("components", [])
+        ]
+
+        return {
+            "overall": overall,
+            "overall_raw": overall_raw,
+            "severity": self._severity(overall),
+            "components": components,
+            "raw": summary,
+        }
+
 class GenericProvider(BaseProvider):
     async def async_fetch(self) -> Dict[str, Any]:
         headers = self.config.get(CONF_HEADERS) or {}
@@ -174,4 +216,6 @@ def get_provider(provider_key: str, config: Dict[str, Any], session: aiohttp.Cli
         return StatuspageProvider("statuspage", session, config)
     if provider_key == "betterstack":
         return BetterStackProvider("betterstack", session, config)
+    if provider_key == "instatus":
+        return InstatusProvider("instatus", session, config)
     return GenericProvider("generic", session, config)
