@@ -65,12 +65,14 @@ class StatuspageProvider(BaseProvider):
             raise ValueError("Response has no status.indicator")
         overall = self._normalize_status(overall_raw, map_cfg)
 
+        groups = {c.get("id"): c.get("name") for c in components if c.get("group")}
         normalized_components = []
         for c in components:
             normalized_components.append(
                 {
                     "id": c.get("id"),
                     "name": c.get("name"),
+                    "group": groups.get(c.get("group_id")),
                     "raw_status": c.get("status"),
                     "status": self._normalize_status(c.get("status"), map_cfg),
                 }
@@ -82,6 +84,51 @@ class StatuspageProvider(BaseProvider):
             "severity": self._severity(overall),
             "components": normalized_components,
             "raw": status_json,
+        }
+
+class BetterStackProvider(BaseProvider):
+    async def async_fetch(self) -> Dict[str, Any]:
+        headers = self.config.get(CONF_HEADERS) or {}
+        verify_ssl = self.config.get(CONF_VERIFY_SSL, True)
+        async with self.session.get(self.config[CONF_ENDPOINT], headers=headers, ssl=verify_ssl) as resp:
+            resp.raise_for_status()
+            # Better Stack labels this JSON as text/html.
+            data = await resp.json(content_type=None)
+
+        status_map = {**PROVIDERS["betterstack"]["status_map"], **(self.config.get(CONF_STATUS_MAP) or {})}
+        overall_raw = jmespath.search("data.attributes.aggregate_state", data)
+        if overall_raw is None:
+            raise ValueError("Response has no aggregate_state")
+        overall = self._normalize_status(overall_raw, status_map)
+
+        included = data.get("included") or []
+        sections = {
+            str(item["id"]): item["attributes"].get("name")
+            for item in included
+            if item.get("type") == "status_page_section"
+        }
+        components = []
+        for item in included:
+            if item.get("type") != "status_page_resource":
+                continue
+            attributes = item["attributes"]
+            raw_status = attributes.get("status")
+            components.append(
+                {
+                    "id": item["id"],
+                    "name": attributes.get("public_name"),
+                    "group": sections.get(str(attributes.get("status_page_section_id"))),
+                    "raw_status": raw_status,
+                    "status": self._normalize_status(raw_status, status_map),
+                }
+            )
+
+        return {
+            "overall": overall,
+            "overall_raw": overall_raw,
+            "severity": self._severity(overall),
+            "components": components,
+            "raw": data,
         }
 
 class GenericProvider(BaseProvider):
@@ -125,4 +172,6 @@ class GenericProvider(BaseProvider):
 def get_provider(provider_key: str, config: Dict[str, Any], session: aiohttp.ClientSession) -> BaseProvider:
     if provider_key == "statuspage":
         return StatuspageProvider("statuspage", session, config)
+    if provider_key == "betterstack":
+        return BetterStackProvider("betterstack", session, config)
     return GenericProvider("generic", session, config)

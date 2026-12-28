@@ -42,6 +42,16 @@ PROVIDERS = {
             "partial_outage": "partial_outage",
             "major_outage": "major_outage"
         }
+    },
+    "betterstack": {
+        "name": "Better Stack",
+        "status_endpoint": "/index.json",
+        "status_map": {
+            "operational": "operational",
+            "degraded": "degraded",
+            "downtime": "major_outage",
+            "maintenance": "maintenance",
+        }
     }
 }
 
