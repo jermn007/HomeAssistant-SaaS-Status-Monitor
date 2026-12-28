@@ -50,7 +50,7 @@ class StatusMonitorConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
     @staticmethod
     def async_get_options_flow(config_entry):
-        return StatusMonitorOptionsFlow(config_entry)
+        return StatusMonitorOptionsFlow()
 
     async def async_step_user(self, user_input=None) -> FlowResult:
         errors: dict[str, str] = {}
@@ -123,22 +123,20 @@ class StatusMonitorConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
 
 class StatusMonitorOptionsFlow(config_entries.OptionsFlow):
-    def __init__(self, config_entry):
-        self.config_entry = config_entry
-
     async def async_step_init(self, user_input=None):
         if user_input:
             return self.async_create_entry(title="", data=user_input)
 
+        current = {**self.config_entry.data, **self.config_entry.options}
         schema = vol.Schema(
             {
                 vol.Optional(
                     CONF_INTERVAL,
-                    default=self.config_entry.options.get(CONF_INTERVAL, DEFAULT_INTERVAL),
+                    default=current.get(CONF_INTERVAL, DEFAULT_INTERVAL),
                 ): vol.All(int, vol.Clamp(min=MIN_INTERVAL, max=MAX_INTERVAL)),
                 vol.Optional(
                     CONF_VERIFY_SSL,
-                    default=self.config_entry.options.get(CONF_VERIFY_SSL, True),
+                    default=current.get(CONF_VERIFY_SSL, True),
                 ): bool,
             }
         )

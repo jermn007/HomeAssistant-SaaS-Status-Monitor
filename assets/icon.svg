@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Status ring: mostly operational, one degraded and one down segment -->
+  <g fill="none" stroke-width="44">
+    <circle cx="256" cy="256" r="234" stroke="#22C55E" pathLength="360" stroke-dasharray="248 112" transform="rotate(8 256 256)"/>
+    <circle cx="256" cy="256" r="234" stroke="#F59E0B" pathLength="360" stroke-dasharray="40 320" transform="rotate(264 256 256)"/>
+    <circle cx="256" cy="256" r="234" stroke="#EF4444" pathLength="360" stroke-dasharray="40 320" transform="rotate(312 256 256)"/>
+  </g>
+  <circle cx="256" cy="256" r="196" fill="#12305A"/>
+  <!-- Cloud: the monitored service -->
+  <path fill="#FFFFFF" d="M164 352a70 70 0 0 1-9-139.400A104 104 0 0 1 354 196a78 78 0 0 1-8 156z"/>
+  <!-- Pulse: the polling -->
+  <path fill="none" stroke="#12305A" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" d="M136 284h58l26-50 40 88 32-62 14 24h70"/>
+</svg>

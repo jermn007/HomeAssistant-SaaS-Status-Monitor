@@ -1,0 +1,5 @@
+# Installs the matching Home Assistant release (2026.10.4).
+pytest-homeassistant-custom-component==0.13.375
+# That Home Assistant release's own pin; newer versions break the test plugin.
+habluetooth==7.1.2
+jmespath==1.0.1

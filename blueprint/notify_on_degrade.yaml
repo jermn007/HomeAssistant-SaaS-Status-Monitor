@@ -122,6 +122,8 @@ variables:
   palette_entity_recovered_resolved: >-
     {{ palette_entity_recovered if (palette_entity_recovered | default('')) | length > 0 else palette_entity }}
   light_snapshot_scene: "{{ this.entity_id | replace('automation.', 'status_monitor_') | replace('.', '_') }}"
+  # "unavailable" and "unknown" mean Home Assistant could not read the status page.
+  # They are neither an outage nor a recovery, so they belong in neither list.
   degraded_states:
     - "on"
     - "degraded"
@@ -130,8 +132,6 @@ variables:
     - "major_outage"
     - "maintenance"
     - "under_maintenance"
-    - "unknown"
-    - "unavailable"
   recovered_states:
     - "off"
     - "operational"
@@ -165,19 +165,6 @@ variables:
       {% endif %}
     {% endfor %}
     {{ ns.any }}
-  prev_all_recovered: >-
-    {% set ns = namespace(all=true) %}
-    {% for s in expand(target_entities) %}
-      {% if s.entity_id == trigger.entity_id %}
-        {% set state = trigger.from_state.state if trigger.from_state is not none else s.state %}
-      {% else %}
-        {% set state = s.state %}
-      {% endif %}
-      {% if state not in recovered_states %}
-        {% set ns.all = false %}
-      {% endif %}
-    {% endfor %}
-    {{ ns.all }}
 
 action:
   - choose:
@@ -226,12 +213,12 @@ action:
       - conditions:
           - condition: template
             value_template: >-
-              {{ (current_all_recovered and not prev_all_recovered)
+              {{ (prev_any_degraded and not current_any_degraded)
                  or (alert_on_any_change
                      and trigger.from_state is not none
                      and trigger.to_state is not none
-                     and trigger.to_state.state in recovered_states
-                     and trigger.from_state.state not in recovered_states) }}
+                     and trigger.from_state.state in degraded_states
+                     and trigger.to_state.state not in degraded_states) }}
         sequence:
           - choose:
               - conditions:
@@ -262,5 +249,11 @@ action:
           - choose:
               - conditions:
                   - condition: template
-                    value_template: "{{ enable_voice }}"
+                    # Announce recovery only when the status page confirms it.
+                    value_template: >-
+                      {{ enable_voice
+                         and (current_all_recovered
+                              or (alert_on_any_change
+                                  and trigger.to_state is not none
+                                  and trigger.to_state.state in recovered_states)) }}
                 sequence: !input voice_actions_recovered

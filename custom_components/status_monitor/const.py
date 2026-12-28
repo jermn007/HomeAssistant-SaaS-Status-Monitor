@@ -14,6 +14,10 @@ CONF_STATUS_MAP = "status_map"
 DEFAULT_INTERVAL = 300  # 5 minutes
 MIN_INTERVAL = 300
 MAX_INTERVAL = 900  # 15 minutes
+REQUEST_TIMEOUT = 30  # seconds, for one whole poll
+# Consecutive failed polls before entities become unavailable. A failed poll is
+# usually local (DNS, Wi-Fi) and says nothing about the monitored service.
+FAILED_POLLS_BEFORE_UNAVAILABLE = 3
 
 PROVIDERS = {
     "statuspage": {
@@ -25,7 +29,13 @@ PROVIDERS = {
         "component_name_path": "name",
         "component_status_path": "status",
         "status_map": {
+            # Overall indicator values
             "none": "operational",
+            "minor": "degraded",
+            "major": "partial_outage",
+            "critical": "major_outage",
+            "maintenance": "maintenance",
+            # Component status values
             "operational": "operational",
             "under_maintenance": "maintenance",
             "degraded_performance": "degraded",

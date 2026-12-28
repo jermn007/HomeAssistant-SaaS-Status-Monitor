@@ -36,6 +36,7 @@ class OverallStatusSensor(CoordinatorEntity[StatusCoordinator], SensorEntity):
             "raw_status": self.coordinator.data.get("overall_raw"),
             "severity": self.coordinator.data.get("severity"),
             "components": len(self.coordinator.data.get("components", [])),
+            "failed_polls": self.coordinator.failed_polls,
             "last_refresh": last_refresh.isoformat() if last_refresh else None,
             "last_update_success": last_success,
             "last_update_success_time": last_refresh.isoformat() if last_refresh else None,

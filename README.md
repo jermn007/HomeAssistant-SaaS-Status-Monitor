@@ -26,14 +26,23 @@ SaaS Status Monitor is a custom Home Assistant integration that polls SaaS statu
 - `sensor.status_<component>` - status per component (if components are available)
 - `binary_sensor.<entry_name>_degraded` - on when overall status is degraded/partial/major/maintenance/unknown
 
+A failed poll (DNS, Wi-Fi, timeout) is not treated as an outage. Entities keep their last status and become `unavailable` only after 3 failed polls in a row. The `failed_polls` attribute on the overall sensor counts them.
+
 Attributes include `last_refresh`, `last_update_success`, and `last_update_success_time`.
 
 ## Blueprint
-The repo includes `blueprint/notify_on_degrade.yaml` for light/voice alerts. Import it into HA (Settings > Automations & Scenes > Blueprints) or copy it into `/config/blueprints/automation/Custom`.
+The repo includes `blueprint/notify_on_degrade.yaml` for light/voice alerts. Import it into HA (Settings > Automations & Scenes > Blueprints) or copy it into `/config/blueprints/automation/Custom`. Updating the integration does not update an installed blueprint; copy it again.
+
+`unavailable` and `unknown` do not trigger alerts, because they mean the status page could not be read.
 
 ## Troubleshooting
 - Enable debug logging for `custom_components.status_monitor` to see polling logs
 - If sensors are unavailable, check endpoint reachability and JSON path settings
+
+## Development
+`pip install -r requirements_test.txt`, then `pytest` (Linux, macOS or WSL; Home Assistant does not run on native Windows).
+
+The integration icon is `custom_components/status_monitor/brand/`, rendered from `assets/icon.svg` at 256px and 512px. Home Assistant 2026.3 or later loads it from there.
 
 ## Limitations
 This integration requires JSON endpoints reachable by Home Assistant and currently supports auth via headers only.
