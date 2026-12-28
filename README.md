@@ -1,10 +1,10 @@
 # SaaS Status Monitor
 
-SaaS Status Monitor is a custom Home Assistant integration that polls SaaS status pages (Atlassian Statuspage, Better Stack or any JSON endpoint) and exposes normalized status entities for automations.
+SaaS Status Monitor is a custom Home Assistant integration that polls SaaS status pages (Atlassian Statuspage, Better Stack, Instatus or any JSON endpoint) and exposes normalized status entities for automations.
 
 ## Features
 - Polls status endpoints every 5-15 minutes (configurable)
-- Finds the API of Atlassian Statuspage and Better Stack pages from the page address
+- Finds the API of Atlassian Statuspage, Better Stack and Instatus pages from the page address
 - Supports other JSON endpoints with JMESPath extraction
 - Creates an overall status sensor, component sensors, and a degraded binary sensor
 - Adds debug logging and last refresh attributes for verification
@@ -28,7 +28,7 @@ Copy `custom_components/status_monitor` into `/config/custom_components/status_m
 
 Go to **Settings > Devices & Services > Add Integration** and choose **SaaS Status Monitor**.
 
-- **Detect automatically:** enter a name and the address you open in a browser, such as `https://status.example.com/`. This works for pages hosted by Atlassian Statuspage or Better Stack, and for others that offer a Statuspage-compatible API.
+- **Detect automatically:** enter a name and the address you open in a browser, such as `https://status.example.com/`. This works for pages hosted by Atlassian Statuspage, Better Stack or Instatus, and for others that offer a Statuspage-compatible API.
 - **Other page with JSON data:** enter the exact address of the JSON data, then [JMESPath](https://jmespath.org) expressions for the overall status and, optionally, the components. A status map turns the page's values into `operational`, `maintenance`, `degraded`, `partial_outage` or `major_outage`, for example `{"up": "operational", "down": "major_outage"}`.
 
 Request headers, SSL verification and the polling interval (300 to 900 seconds) are optional. The interval and SSL verification can be changed later under **Configure**.
@@ -73,6 +73,7 @@ This integration requires JSON endpoints reachable by Home Assistant and current
 - `https://status.xyleme.com` (Statuspage)
 - `https://status.kaltura.com` (Statuspage)
 - `https://status.avarra.ai` (Better Stack)
+- `https://status.wistia.com` (Instatus)
 
 ## License
 [MIT](LICENSE)

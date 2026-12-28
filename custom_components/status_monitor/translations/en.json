@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Add a status page",
-        "description": "Enter the address you open in a browser. Pages hosted by Atlassian Statuspage or Better Stack are recognized automatically, along with other pages that offer the same data.",
+        "description": "Enter the address you open in a browser. Pages hosted by Atlassian Statuspage, Better Stack or Instatus are recognized automatically, along with other pages that offer the same data.",
         "data": {
           "name": "Service name",
           "provider": "Type of page",
