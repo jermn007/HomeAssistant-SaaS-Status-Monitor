@@ -12,7 +12,7 @@ from pytest_homeassistant_custom_component.common import (
 URL = "https://status.example.com/api/v2/status.json"
 COMPONENTS_URL = "https://status.example.com/api/v2/components.json"
 DEGRADED = "binary_sensor.example_degraded"
-OVERALL = "sensor.status_overall"
+OVERALL = "sensor.example_overall"
 
 
 def serve(aioclient_mock, indicator="none", exc=None, body=None):

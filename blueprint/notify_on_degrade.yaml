@@ -98,7 +98,7 @@ blueprint:
       default: []
       selector:
         action: {}
-  source_url: https://example.com/status_monitor/blueprints/notify_on_degrade
+  source_url: https://github.com/jermn007/HomeAssistant-SaaS-Status-Monitor/blob/master/blueprint/notify_on_degrade.yaml
 
 mode: single
 trigger:

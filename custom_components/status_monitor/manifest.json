@@ -1,10 +1,10 @@
 {
   "domain": "status_monitor",
   "name": "SaaS Status Monitor",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "requirements": ["jmespath==1.0.1"],
   "codeowners": ["@jermn007"],
   "config_flow": true,
   "iot_class": "cloud_polling",
-  "documentation": "https://github.com/jermn007/HomeSaaSistant-Status-Monitor-"
+  "documentation": "https://github.com/jermn007/HomeAssistant-SaaS-Status-Monitor"
 }
