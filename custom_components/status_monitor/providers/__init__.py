@@ -61,6 +61,8 @@ class StatuspageProvider(BaseProvider):
         default_map = PROVIDERS.get("statuspage", {}).get("status_map", {})
         map_cfg = {**default_map, **(self.config.get(CONF_STATUS_MAP) or {})}
         overall_raw = jmespath.search("status.indicator", status_json)
+        if overall_raw is None:
+            raise ValueError("Response has no status.indicator")
         overall = self._normalize_status(overall_raw, map_cfg)
 
         normalized_components = []

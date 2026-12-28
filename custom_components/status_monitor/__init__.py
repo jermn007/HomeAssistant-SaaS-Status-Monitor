@@ -26,12 +26,13 @@ PLATFORMS = ["sensor", "binary_sensor"]
 _LOGGER = logging.getLogger(__name__)
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-    provider = get_provider(entry.data[CONF_PROVIDER], entry.data, async_get_clientsession(hass))
+    config = {**entry.data, **entry.options}
+    provider = get_provider(config[CONF_PROVIDER], config, async_get_clientsession(hass))
     coordinator = StatusCoordinator(
         hass,
         provider=provider,
         name=entry.title,
-        update_interval=timedelta(seconds=max(MIN_INTERVAL, entry.options.get(CONF_INTERVAL, entry.data.get(CONF_INTERVAL)))),
+        update_interval=timedelta(seconds=max(MIN_INTERVAL, config[CONF_INTERVAL])),
     )
     await coordinator.async_config_entry_first_refresh()
 

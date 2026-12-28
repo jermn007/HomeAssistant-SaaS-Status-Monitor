@@ -1,7 +1,7 @@
 {
   "domain": "status_monitor",
   "name": "SaaS Status Monitor",
-  "version": "0.5.0",
+  "version": "0.6.1",
   "requirements": ["jmespath==1.0.1"],
   "codeowners": ["@jermn007"],
   "config_flow": true,
