@@ -22,9 +22,13 @@ SaaS Status Monitor is a custom Home Assistant integration that polls SaaS statu
 - Optional status map (JSON) to normalize values
 
 ## Entities
-- `sensor.<platform>_status_overall` - normalized overall status
-- `sensor.status_<component>` - status per component (if components are available)
-- `binary_sensor.<entry_name>_degraded` - on when overall status is degraded/partial/major/maintenance/unknown
+Each monitored service is one device, and its entities are named after it:
+
+- `sensor.<entry_name>_overall` - normalized overall status
+- `sensor.<entry_name>_<component>` - status per component (if components are available)
+- `binary_sensor.<entry_name>_degraded` - on when overall status is degraded/partial/major/maintenance, `unknown` when the page reports a value the integration does not recognize (add it to the status map)
+
+Upgrading from 0.6.1 or earlier keeps existing entity IDs; only the displayed names change.
 
 A failed poll (DNS, Wi-Fi, timeout) is not treated as an outage. Entities keep their last status and become `unavailable` only after 3 failed polls in a row. The `failed_polls` attribute on the overall sensor counts them.
 

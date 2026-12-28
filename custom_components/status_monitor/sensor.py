@@ -4,10 +4,10 @@ from homeassistant.components.sensor import SensorEntity
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN
 from .coordinator import StatusCoordinator
+from .entity import StatusEntity
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback):
     coordinator: StatusCoordinator = hass.data[DOMAIN][entry.entry_id]
@@ -16,12 +16,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_e
         entities.append(ComponentStatusSensor(coordinator, entry, comp["name"]))
     async_add_entities(entities)
 
-class OverallStatusSensor(CoordinatorEntity[StatusCoordinator], SensorEntity):
-    _attr_name = "Status Overall"
+class OverallStatusSensor(StatusEntity, SensorEntity):
+    _attr_name = "Overall"
     _attr_icon = "mdi:cloud-check-variant"
 
     def __init__(self, coordinator: StatusCoordinator, entry: ConfigEntry):
-        super().__init__(coordinator)
+        super().__init__(coordinator, entry)
         self._attr_unique_id = f"{entry.entry_id}_overall"
 
     @property
@@ -42,13 +42,13 @@ class OverallStatusSensor(CoordinatorEntity[StatusCoordinator], SensorEntity):
             "last_update_success_time": last_refresh.isoformat() if last_refresh else None,
         }
 
-class ComponentStatusSensor(CoordinatorEntity[StatusCoordinator], SensorEntity):
+class ComponentStatusSensor(StatusEntity, SensorEntity):
     _attr_icon = "mdi:checkbox-blank-circle-outline"
 
     def __init__(self, coordinator: StatusCoordinator, entry: ConfigEntry, comp_name: str):
-        super().__init__(coordinator)
+        super().__init__(coordinator, entry)
         self._comp_name = comp_name
-        self._attr_name = f"Status {comp_name}"
+        self._attr_name = comp_name
         self._attr_unique_id = f"{entry.entry_id}_comp_{comp_name}"
 
     @property
