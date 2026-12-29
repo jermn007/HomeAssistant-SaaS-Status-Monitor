@@ -1,6 +1,6 @@
-<img src="https://raw.githubusercontent.com/jermn007/HomeAssistant-SaaS-Status-Monitor/master/custom_components/status_monitor/brand/icon@2x.png" alt="SaaS Status Monitor icon" width="128" height="128">
+<p align="center"><img src="https://raw.githubusercontent.com/jermn007/HomeAssistant-SaaS-Status-Monitor/master/custom_components/status_monitor/brand/icon@2x.png" alt="SaaS Status Monitor icon" width="128" height="128"></p>
 
-# SaaS Status Monitor
+<h1 align="center">SaaS Status Monitor</h1>
 
 SaaS Status Monitor is a custom Home Assistant integration that polls SaaS status pages (Atlassian Statuspage, Better Stack, Instatus or any JSON endpoint) and exposes normalized status entities for automations.
 
